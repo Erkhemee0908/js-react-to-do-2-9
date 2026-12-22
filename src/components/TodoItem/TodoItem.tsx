@@ -1,6 +1,7 @@
 import type { Todo } from '@/types';
 import { useState } from 'react';
 import { EditTodoInput } from '@components/EditTodoInput';
+import { CreatedTime } from '@components/CreatedTime';
 
 type TodoItemProps = {
   todo: Todo;
@@ -8,16 +9,6 @@ type TodoItemProps = {
   onEdit: (id: number, title: string) => void;
   onDelete: (id: number) => void;
 };
-
-function timeAgo(timestamp: number) {
-  const seconds = Math.floor((Date.now() - timestamp) / 1000);
-  if (seconds < 60) return `${seconds} seconds ago`;
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes} minutes ago`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} hours ago`;
-  return `${Math.floor(hours / 24)} days ago`;
-}
 
 export function TodoItem({ todo, onToggle, onEdit, onDelete }: TodoItemProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -41,7 +32,7 @@ export function TodoItem({ todo, onToggle, onEdit, onDelete }: TodoItemProps) {
         />
         <label>
           <span className="description">{todo.title}</span>
-          <span className="created">created {timeAgo(todo.createdAt)}</span>
+          <CreatedTime createdAt={todo.createdAt} />
         </label>
         <button
           aria-label={`Edit ${todo.title}`}
