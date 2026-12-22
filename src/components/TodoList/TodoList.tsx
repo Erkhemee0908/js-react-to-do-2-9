@@ -3,9 +3,9 @@ import { TodoItem } from '@components/TodoItem';
 
 type TodoListProps = {
   todos: Todo[];
-  onToggle: (id: string) => void;
-  onEdit: (id: string, title: string) => void;
-  onDelete: (id: string) => void;
+  onToggle: (id: number) => void;
+  onEdit: (id: number, title: string) => void;
+  onDelete: (id: number) => void;
 };
 
 export function TodoList({ todos, onToggle, onEdit, onDelete }: TodoListProps) {

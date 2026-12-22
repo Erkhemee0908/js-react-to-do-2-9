@@ -4,9 +4,9 @@ import { EditTodoInput } from '@components/EditTodoInput';
 
 type TodoItemProps = {
   todo: Todo;
-  onToggle: (id: string) => void;
-  onEdit: (id: string, title: string) => void;
-  onDelete: (id: string) => void;
+  onToggle: (id: number) => void;
+  onEdit: (id: number, title: string) => void;
+  onDelete: (id: number) => void;
 };
 
 function timeAgo(timestamp: number) {

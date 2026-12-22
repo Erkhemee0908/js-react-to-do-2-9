@@ -1,9 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Filter, Todo } from '@/types';
 
+const STORAGE_KEY = 'todos';
+
+function loadTodos(): Todo[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
 export function useTodos() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  const [todos, setTodos] = useState<Todo[]>(loadTodos);
   const [filter, setFilter] = useState<Filter>('all');
+  const CURRENT_USER_ID = 10;
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  }, [todos]);
 
   const addTodo = (title: string) => {
     const trimmed = title.trim();
@@ -12,7 +28,8 @@ export function useTodos() {
     setTodos((prev) => [
       ...prev,
       {
-        id: crypto.randomUUID(),
+        userId: CURRENT_USER_ID,
+        id: Math.max(0, ...prev.map((todo) => todo.id)) + 1,
         title: trimmed,
         completed: false,
         createdAt: Date.now(),
@@ -20,7 +37,7 @@ export function useTodos() {
     ]);
   };
 
-  const toggleTodo = (id: string) => {
+  const toggleTodo = (id: number) => {
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, completed: !todo.completed } : todo,
@@ -28,7 +45,7 @@ export function useTodos() {
     );
   };
 
-  const editTodo = (id: string, title: string) => {
+  const editTodo = (id: number, title: string) => {
     const trimmed = title.trim();
     if (!trimmed) return;
 
@@ -37,7 +54,7 @@ export function useTodos() {
     );
   };
 
-  const deleteTodo = (id: string) => {
+  const deleteTodo = (id: number) => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 

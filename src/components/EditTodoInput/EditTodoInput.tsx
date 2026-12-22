@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 
 type EditTodoInputProps = {
   initialTitle: string;
@@ -11,19 +11,19 @@ export function EditTodoInput({
   onSave,
   onCancel,
 }: EditTodoInputProps) {
-  const [title, setTitle] = useState(initialTitle);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <input
+      ref={inputRef}
       aria-label="Edit todo"
       type="text"
       className="edit"
       autoFocus
-      value={title}
-      onChange={(e) => setTitle(e.target.value)}
+      defaultValue={initialTitle}
       onKeyDown={(e) => {
         if (e.nativeEvent.isComposing) return;
-        if (e.key === 'Enter') onSave(title);
+        if (e.key === 'Enter') onSave(inputRef.current?.value ?? initialTitle);
         if (e.key === 'Escape') onCancel();
       }}
     />
