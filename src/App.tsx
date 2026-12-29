@@ -23,19 +23,19 @@ function App() {
       <Header onAdd={addTodo} />
 
       {todos.length > 0 && (
-        <section>
+        <section className="main">
           <TaskList
             todos={visibleTodos}
             onToggle={toggleTodo}
             onEdit={editTodo}
             onDelete={deleteTodo}
-          />{' '}
+          />
           <Footer
             activeCount={activeCount}
             filter={filter}
             onFilterChange={setFilter}
             onClearCompleted={clearCompleted}
-          />{' '}
+          />
         </section>
       )}
     </section>
