@@ -17,7 +17,7 @@ export default function Footer({
   return (
     <footer className="footer">
       <span className="todo-count" aria-live="polite">
-        {activeCount} {activeCount === 1 ? 'item' : 'items'}
+        {activeCount} {activeCount === 1 ? 'item' : 'items'} left
       </span>
       <TasksFilter filter={filter} onFilterChange={onFilterChange} />
       <button className="clear-completed" onClick={onClearCompleted}>
