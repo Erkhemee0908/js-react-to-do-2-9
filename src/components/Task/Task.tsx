@@ -1,7 +1,6 @@
 import type { Todo } from '@/types';
 import { useState } from 'react';
 import { EditTodoInput } from '@components/EditTodoInput';
-import { CreatedTime } from '@components/CreatedTime';
 
 type TaskProps = {
   todo: Todo;
@@ -32,7 +31,6 @@ export function Task({ todo, onToggle, onEdit, onDelete }: TaskProps) {
         />
         <label>
           <span className="description">{todo.title}</span>
-          <CreatedTime createdAt={todo.createdAt} />
         </label>
         <button
           aria-label={`Edit ${todo.title}`}
