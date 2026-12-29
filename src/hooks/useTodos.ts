@@ -12,7 +12,7 @@ function loadTodos(): Todo[] {
 
     return saved.map((todo: Todo) => ({
       ...todo,
-      createdAt: new Date(todo.createdAt),
+      createdAt: new Date(todo.createdAt ?? Date.now()),
     }));
   } catch {
     return [];
