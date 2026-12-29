@@ -11,7 +11,6 @@ type TaskListProps = {
 export function TaskList({ todos, onToggle, onEdit, onDelete }: TaskListProps) {
   return (
     <ul className="todo-list" aria-label="Todos">
-      {' '}
       {todos.map((todo) => (
         <Task
           key={todo.id}

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Filter, Todo } from '@/types';
 
-const STORAGE_KEY = 'todos';
+const STORAGE_KEY = 'todos-2-9';
+const TODOS_URL = 'https://jsonplaceholder.typicode.com/todos';
+const CURRENT_USER_ID = 10;
 
 function loadTodos(): Todo[] {
   try {
@@ -20,11 +22,46 @@ function loadTodos(): Todo[] {
 export function useTodos() {
   const [todos, setTodos] = useState<Todo[]>(loadTodos);
   const [filter, setFilter] = useState<Filter>('all');
-  const CURRENT_USER_ID = 10;
+  // Read on the first render, before any effect can write to storage
+  const [isReady, setIsReady] = useState(
+    () => localStorage.getItem(STORAGE_KEY) !== null,
+  );
 
   useEffect(() => {
+    if (isReady) return;
+
+    const controller = new AbortController();
+
+    fetch(TODOS_URL, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((data: Omit<Todo, 'createdAt'>[]) => {
+        const createdAt = new Date();
+        const serverTodos = data.map((todo) => ({ ...todo, createdAt }));
+        const maxId = Math.max(0, ...serverTodos.map((todo) => todo.id));
+
+        // Keep tasks added while loading, and give them unique ids
+        setTodos((prev) => [
+          ...serverTodos,
+          ...prev.map((todo, index) => ({ ...todo, id: maxId + index + 1 })),
+        ]);
+        setIsReady(true);
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          console.error('Could not load todos:', error);
+        }
+      });
+
+    return () => controller.abort();
+  }, [isReady]);
+
+  useEffect(() => {
+    if (!isReady) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-  }, [todos]);
+  }, [todos, isReady]);
 
   const addTodo = (title: string) => {
     const trimmed = title.trim();
