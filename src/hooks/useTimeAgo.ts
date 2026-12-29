@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { differenceInSeconds, formatDistanceToNow } from 'date-fns';
 
-export function useTimeAgo(timestamp: number, intervalMs = 1000) {
+export function useTimeAgo(timestamp: Date, intervalMs = 1000) {
   'use no memo';
   const [now, setNow] = useState(() => Date.now());
 

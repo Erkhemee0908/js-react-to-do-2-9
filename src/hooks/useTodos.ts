@@ -6,7 +6,12 @@ const STORAGE_KEY = 'todos';
 function loadTodos(): Todo[] {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-    return Array.isArray(saved) ? saved : [];
+    if (!Array.isArray(saved)) return [];
+
+    return saved.map((todo: Todo) => ({
+      ...todo,
+      createdAt: new Date(todo.createdAt),
+    }));
   } catch {
     return [];
   }
@@ -32,7 +37,7 @@ export function useTodos() {
         id: Math.max(0, ...prev.map((todo) => todo.id)) + 1,
         title: trimmed,
         completed: false,
-        createdAt: Date.now(),
+        createdAt: new Date(),
       },
     ]);
   };

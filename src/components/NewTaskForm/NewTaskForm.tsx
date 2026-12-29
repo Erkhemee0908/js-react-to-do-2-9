@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 
-type NewTodoInputProps = {
+type NewTaskFormProps = {
   onAdd: (title: string) => void;
 };
 
-export function NewTodoInput({ onAdd }: NewTodoInputProps) {
+export function NewTaskForm({ onAdd }: NewTaskFormProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (

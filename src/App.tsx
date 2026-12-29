@@ -2,7 +2,7 @@ import '@/App.css';
 import Footer from '@components/Footer';
 import Header from '@components/Header';
 
-import { TodoList } from '@components/TodoList';
+import { TaskList } from '@components/TaskList';
 import { useTodos } from '@/hooks/useTodos';
 
 function App() {
@@ -24,7 +24,7 @@ function App() {
 
       {todos.length > 0 && (
         <section>
-          <TodoList
+          <TaskList
             todos={visibleTodos}
             onToggle={toggleTodo}
             onEdit={editTodo}

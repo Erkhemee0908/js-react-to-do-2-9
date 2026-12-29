@@ -1,19 +1,19 @@
 import type { Todo } from '@/types';
-import { TodoItem } from '@components/TodoItem';
+import { Task } from '@components/Task';
 
-type TodoListProps = {
+type TaskListProps = {
   todos: Todo[];
   onToggle: (id: number) => void;
   onEdit: (id: number, title: string) => void;
   onDelete: (id: number) => void;
 };
 
-export function TodoList({ todos, onToggle, onEdit, onDelete }: TodoListProps) {
+export function TaskList({ todos, onToggle, onEdit, onDelete }: TaskListProps) {
   return (
     <ul className="todo-list" aria-label="Todos">
       {' '}
       {todos.map((todo) => (
-        <TodoItem
+        <Task
           key={todo.id}
           todo={todo}
           onToggle={onToggle}

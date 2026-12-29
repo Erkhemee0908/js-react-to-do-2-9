@@ -3,7 +3,7 @@ export type Todo = {
   id: number;
   title: string;
   completed: boolean;
-  createdAt: number;
+  createdAt: Date;
 };
 
 export type Filter = 'all' | 'active' | 'completed';

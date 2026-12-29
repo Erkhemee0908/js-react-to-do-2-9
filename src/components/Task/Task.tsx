@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { EditTodoInput } from '@components/EditTodoInput';
 import { CreatedTime } from '@components/CreatedTime';
 
-type TodoItemProps = {
+type TaskProps = {
   todo: Todo;
   onToggle: (id: number) => void;
   onEdit: (id: number, title: string) => void;
   onDelete: (id: number) => void;
 };
 
-export function TodoItem({ todo, onToggle, onEdit, onDelete }: TodoItemProps) {
+export function Task({ todo, onToggle, onEdit, onDelete }: TaskProps) {
   const [isEditing, setIsEditing] = useState(false);
 
   const className = [
